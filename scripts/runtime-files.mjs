@@ -233,6 +233,9 @@ const groups = {
     "neural.mjs",
   ],
   "src/experiments/pathfinding": [
+    "pathfinding-challenge.mjs",
+    "pathfinding-challenge-ui.mjs",
+    "pathfinding-challenge.css",
     "pathfinding-cats-ui.mjs",
     "pathfinding-cats.css",
     "pathfinding-cats.mjs",

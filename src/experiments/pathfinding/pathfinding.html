@@ -11,6 +11,8 @@
  <link rel="stylesheet" href="./pathfinding-cats.css?v=snack-predict-v1">
  <link rel="stylesheet" href="./space-theme.css">
  <script type="module" src="./pathfinding-cats-ui.mjs?v=snack-predict-v1"></script>
+ <link rel="stylesheet" href="./pathfinding-challenge.css">
+ <script type="module" src="./pathfinding-challenge-ui.mjs"></script>
  <link rel="stylesheet" href="./experiment-showcase.css?v=home-aligned-v1">
 </head>
 <body class="play-showcase">
@@ -22,6 +24,35 @@
  <nav class="experiment-nav" aria-label="选择算法实验"><button class="experiment-toggle" type="button" aria-expanded="false" aria-controls="experiment-links" hidden><span class="experiment-current"></span><span class="experiment-switch">切换实验<i aria-hidden="true">⌄</i></span></button><div class="experiment-links" id="experiment-links"><a href="./recommendation.html">01 推荐系统</a><a href="./pathfinding.html" aria-current="page">02 寻路竞技场</a><a href="./sand.html">03 落沙实验室</a><a href="./firefly.html">04 萤火虫合奏</a><a href="./evolution.html">05 遗传赛车</a><a href="./neural.html">06 涂鸦训练场</a><a href="./mining.html">07 盲盒探矿</a><a href="./pixel.html">08 像素邮局</a><a href="./world-model.html">09 脑内预演室</a><a href="./rsi.html">10 AI 创作室</a></div></nav>
  <main class="path-main">
   <section class="path-intro"><p class="eyebrow">同一张地图，两种找路的直觉</p><h1>你出题，<span>算法找路。</span></h1><p class="intro-copy" id="path-intro-copy">先跑完这张图，留住地图和结果。再改一格墙，再跑一次看变化。</p><a class="cat-route-entry" href="#cat-route-lab">三猫去同一个零食点 <span aria-hidden="true">↓</span></a></section>
+  <details class="ce-panel" id="pathfinding-challenge">
+   <summary>出一道题，让波比绕点远路。<small>最多 8 格墙 · 同一起终点 · 三只猫亲自试走</small></summary>
+   <div class="ce-body">
+    <p class="ce-prompt">波比只优先看离零食多近。你能摆出一张图，让它走的路比另外两只猫更长吗？<strong>保留通路，不能堵死。</strong></p>
+    <div class="ce-layout">
+     <div>
+      <div class="ce-map-heading"><span>点格子放墙 / 擦墙</span><span id="ce-count">0 / 8 格墙</span></div>
+      <div class="ce-map"><div class="ce-grid" id="ce-grid" role="group" aria-label="你出的挑战地图，方向键移动，空格放墙" aria-describedby="ce-message"></div><svg class="ce-track" id="ce-track" viewBox="0 0 90 70" aria-hidden="true"></svg></div>
+      <div class="ce-actions"><button type="button" class="ce-run" id="ce-run">让三猫试走</button><button type="button" class="ce-tool" id="ce-undo" disabled>撤销改图</button></div>
+      <p class="ce-message" id="ce-message" role="status"></p>
+     </div>
+     <div>
+      <div class="ce-cats" role="group" aria-label="查看三只猫各自的路线">
+       <button type="button" class="ce-cat" id="ce-greedy" aria-pressed="true"><img src="./studio-bobby-portrait.png" alt="" loading="lazy"><span>波比</span><small>贪心优先</small><strong id="ce-greedy-distance">待试走</strong></button>
+       <button type="button" class="ce-cat" id="ce-bfs" aria-pressed="false"><img src="./studio-heim-portrait.png" alt="" loading="lazy"><span>嘿姆</span><small>BFS</small><strong id="ce-bfs-distance">待试走</strong></button>
+       <button type="button" class="ce-cat" id="ce-astar" aria-pressed="false"><img src="./studio-chouchou-portrait.png" alt="" loading="lazy"><span>臭臭</span><small>A*</small><strong id="ce-astar-distance">待试走</strong></button>
+      </div>
+      <h3 class="ce-result" id="ce-result">这张图还待检验</h3>
+      <p class="ce-detail" id="ce-detail">点「让三猫试走」，看你摆的墙改变了什么。</p>
+      <p class="ce-previous" id="ce-previous" hidden></p>
+      <button type="button" class="ce-tool ce-share" id="ce-share" disabled>复制我出的题</button>
+      <div class="ce-link-wrap" id="ce-link-wrap" hidden><label for="ce-link">题目链接（只包含地图）</label><input id="ce-link" readonly type="text"></div>
+     </div>
+    </div>
+    <details class="ce-more"><summary>没想好从哪里下手？ / 三只猫各怎么走</summary><div class="ce-actions"><button type="button" class="ce-tool" id="ce-starter">借两块墙开个头</button><button type="button" class="ce-tool" id="ce-clear" disabled>清空墙</button></div><p>起点右侧的两块墙还不是答案。先看它们把路线引向哪里，再动手留两条通路，让看起来近的方向多拐弯。</p><p>波比用贪心优先搜索，只按预计余程挑下一格；嘿姆用 BFS，一圈圈找；臭臭用 A*，同时看已走距离和预计余程。这里每步代价相同、只能上下左右走，后两种保证最短。三只猫只是这轮的试走员，不代表聪明程度。</p></details>
+    <p class="ce-footnote">实线是选中猫的最终路线，不是探索顺序。改图后要重新试走。这个可选挑战不改原玩法或学习记录；刷新会清空本轮，可先复制题目留住地图。</p>
+    <noscript><p>此挑战需要开启 JavaScript 才能试走。下方保留寻路玩法的介绍。</p></noscript>
+   </div>
+  </details>
   <!-- Keep the mobile sticky toolbar within the regular search activity. -->
   <div class="path-play-area">
   <section class="map-toolbar" id="path-lab" aria-label="地图与播放工具">
